@@ -17,6 +17,8 @@ use Data::Dumper::Concise; # For Dumper().
 use File::Spec;
 use File::Slurper 'read_lines';
 
+use HTML::Escape 'escape_html';
+
 use Mew;
 use Mojo::JSON qw/from_json/;
 
