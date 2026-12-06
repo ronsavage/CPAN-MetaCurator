@@ -1,5 +1,9 @@
 Revision history for perl module CPAN::MetaCurator
 
+1.35  2026-12-06
+	- Move build_dag_item, build_dag_tree & build_tree from Export.pm to Database.pm
+		so they can be used by Import.
+
 1.34  2026-10-25
 	- Add data/cpan.metacurator.help.html as a distillation of POD from both
 		CPAN::MetaCurator & CPAN::MetaPackager.
