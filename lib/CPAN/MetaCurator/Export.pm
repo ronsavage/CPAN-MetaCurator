@@ -20,7 +20,7 @@ has -dag_nodetree_path => (Str, default => sub{return ''}, chained => 1);
 
 has jstree_html_path => (Str, default => sub{return ''}, chained => 1);
 
-our $VERSION = '1.34';
+our $VERSION = '1.35';
 
 # --------------------------------------------------
 
