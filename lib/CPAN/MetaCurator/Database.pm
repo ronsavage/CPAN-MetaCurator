@@ -20,7 +20,12 @@ use File::Slurper 'read_lines';
 use Mew;
 use Mojo::JSON qw/from_json/;
 
+use Switch::Declare;		# For switch.
+use Syntax::Keyword::Match;	# For match.
+
 use Text::CSV::Encoded;
+
+use Tree::DAG_Node;
 
 has -column_names => (ArrayRef, default => sub{return []}, chained => 1);
 
@@ -48,7 +53,7 @@ has -pad => (HashRef, default => sub{return {} }, chained => 1);
 
 has -time_option => (Str, default => sub{return ''}, chained => 1);
 
-our $VERSION = '1.35';
+our $VERSION = '1.34';
 
 # --------------------------------------------------
 
