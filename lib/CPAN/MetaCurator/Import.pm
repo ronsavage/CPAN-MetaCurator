@@ -195,7 +195,7 @@ sub populate_topics_table
 
 			$count++;
 
-			say "Title: $title" if ($count == 1);
+			say "\t\t$title" if ($count == 1);
 			say $module_name;
 			say '-' x 50;
 		}
