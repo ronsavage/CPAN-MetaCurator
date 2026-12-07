@@ -172,6 +172,9 @@ sub populate_topics_table
 		for (split(/\n/, $text) )
 		{
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
+
+			next if ($module_name eq 'See also');
+
 			say $module_name;
 			say '-' x 50;
 		}
