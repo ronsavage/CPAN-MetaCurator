@@ -140,6 +140,7 @@ sub populate_topics_table
 	my($regexp)		= $self -> get_special_para_names_regexp($pad);
 
 	my($id);
+	my(@lines);
 	my($module_name);
 	my($text, $title, $temp_text, $temp_title);
 
@@ -168,10 +169,14 @@ sub populate_topics_table
 
 		#Extract the module name from the text.
 
-		$module_name		= ($text =~ /o (.+):\\n/) ? $1 : '-';
-		#say "$title: " . join(', ', $module_name);
-		say $text;
-		say '-' x 50;
+		for split(/\n/, $text)
+		{
+			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
+			say $module_name;
+			say '-' x 50;
+		}
+
+		say '=' x 50;
 	}
 
 	$$pad{$table_name}	= $self -> read_table($table_name);
