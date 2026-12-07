@@ -176,7 +176,7 @@ sub populate_topics_table
 		{
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
-			next if ($module_name ~= /European|ISO |Regulation |rfc|See also/);
+			next if ($module_name =~ /European|ISO |Regulation |rfc|See also/);
 
 			$count++;
 
