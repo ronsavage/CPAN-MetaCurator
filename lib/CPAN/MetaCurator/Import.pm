@@ -140,6 +140,7 @@ sub populate_topics_table
 	my($regexp)		= $self -> get_special_para_names_regexp($pad);
 
 	my($id);
+	my($module_name);
 	my($text, $title, $temp_text, $temp_title);
 
 	for my $index (0 .. $#$data)
@@ -161,6 +162,8 @@ sub populate_topics_table
 
 		$$record{parent_id}	= $root_id;
 		$text				= $1 if ($text =~ m/^\"\"\"\n(.+)$/s);
+		$module_name		= $1 if ($text =~ /^o (.+):$/);
+		say "$title: $module_name";
 		$$record{text}		= $text;
 		$$record{title}		= $title;
 		$id					= $self -> insert_hashref($table_name, $record);

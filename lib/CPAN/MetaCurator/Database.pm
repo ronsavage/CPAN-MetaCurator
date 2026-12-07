@@ -217,30 +217,6 @@ sub build_dag_tree
 
 # -----------------------------------------------
 
-sub build_tree
-{
-	my($self, $pad)	= @_;
-	my($origin)		= shift @{$$pad{topics} }; # I.e.: {id => 1, parent_id => 1, text => 'Root', title => 'MetaCurator'}.
-	$leaf_id		= 0;
-	my($root)		= Tree::DAG_Node -> new({name => $$origin{title}, attributes => {id => $leaf_id, description => 'Root'} });
-
-	my($daughter);
-
-	for my $topic (@{$$pad{topics} })
-	{
-		$daughter = Tree::DAG_Node -> new({name => $$topic{title}, attributes => {id => ++$leaf_id, description => 'Topic'} });
-
-		$root -> add_daughter($daughter);
-
-		$self -> build_dag_tree($daughter, $pad, $topic);
-	}
-
-	return $root;
-
-} # End of build_tree.
-
-# -----------------------------------------------
-
 sub build_pad
 {
 	my($self) = @_;
@@ -316,6 +292,30 @@ sub build_pad
 	return $pad;
 
 } # End of build_pad.
+
+# -----------------------------------------------
+
+sub build_tree
+{
+	my($self, $pad)	= @_;
+	my($origin)		= shift @{$$pad{topics} }; # I.e.: {id => 1, parent_id => 1, text => 'Root', title => 'MetaCurator'}.
+	$leaf_id		= 0;
+	my($root)		= Tree::DAG_Node -> new({name => $$origin{title}, attributes => {id => $leaf_id, description => 'Root'} });
+
+	my($daughter);
+
+	for my $topic (@{$$pad{topics} })
+	{
+		$daughter = Tree::DAG_Node -> new({name => $$topic{title}, attributes => {id => ++$leaf_id, description => 'Topic'} });
+
+		$root -> add_daughter($daughter);
+
+		$self -> build_dag_tree($daughter, $pad, $topic);
+	}
+
+	return $root;
+
+} # End of build_tree.
 
 # -----------------------------------------------
 

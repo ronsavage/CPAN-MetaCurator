@@ -12,8 +12,6 @@ use File::Slurper qw/read_lines write_text/;
 
 use File::Spec;
 
-use HTML::Escape 'escape_html';
-
 use Mew;
 
 has -dag_nodetree_path => (Str, default => sub{return ''}, chained => 1);
@@ -69,7 +67,7 @@ sub export_tree
 	}
 
 	# Phase 3: Scan the DAG_Node tree to get the topic ids.
-	# These will be used to resolve forward references of topics.
+	# These will be used to resolve forward references to topics.
 
 	my($attributes);
 	my($id);
@@ -122,7 +120,7 @@ sub export_tree
 				push @list, '</ul></li></ul>'	if ($previous_depth == 3); # Close ul & li opened in subtree below. Eg: CssStuff with no entries below See also.
 				push @list, qq|\t<li data-jstree='{"opened": false}' id = '$$attributes{id}'>$name|;
 			}
-			elsif ($$options{_depth} == 2) # Module name || 'Notes for ...' || 'See also'.
+			elsif ($$options{_depth} == 2) # Module name || 'See also'.
 			{
 				$$pad{count}{leaf}++;
 
