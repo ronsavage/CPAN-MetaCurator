@@ -176,11 +176,11 @@ sub populate_topics_table
 
 		for (split(/\n/, $text) )
 		{
-			if ($text =~ /<pre>/)
+			if (/<pre>/)
 			{
 				$skip_pre = 1; next;
 			}
-			elsif ($text =~ /<\/pre>/)
+			elsif (/<\/pre>/)
 			{
 				$skip_pre = 0; next;
 			}
