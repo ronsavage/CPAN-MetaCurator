@@ -139,6 +139,7 @@ sub populate_topics_table
 	my($pad)		= $self -> pad; # For temporary use, during import.
 	my($regexp)		= $self -> get_special_para_names_regexp($pad);
 
+	my($count);
 	my($id);
 	my(@lines);
 	my($module_name);
@@ -167,14 +168,19 @@ sub populate_topics_table
 		$$record{title}		= $title;
 		$id					= $self -> insert_hashref($table_name, $record);
 
-		#Extract the module name from the text.
+		# Extract the module name from the text.
+
+		$count = 0;
 
 		for (split(/\n/, $text) )
 		{
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
-			next if ($module_name eq 'See also');
+			next if ($module_name ~= /European|ISO |Regulation |rfc|See also/);
 
+			$count++;
+
+			say "Title: $title" if ($count == 1);
 			say $module_name;
 			say '-' x 50;
 		}
