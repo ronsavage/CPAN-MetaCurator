@@ -143,6 +143,7 @@ sub populate_topics_table
 	my($id);
 	my(@lines);
 	my($module_name);
+	my($pre);
 	my($text, $title, $temp_text, $temp_title);
 
 	for my $index (0 .. $#$data)
@@ -174,6 +175,21 @@ sub populate_topics_table
 
 		for (split(/\n/, $text) )
 		{
+			if ($text =~ /<pre>/)
+			{
+				$skip = 1;
+				next;
+			}
+			else if ($text =~ /<\/pre>/)
+			{
+				$skip = 0;
+				next;
+			}
+			else if ($skip)
+			{
+				next;
+			}
+
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
 			next if ($module_name =~ /European|ISO |Regulation |rfc|See also/);
