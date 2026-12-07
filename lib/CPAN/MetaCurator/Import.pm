@@ -169,7 +169,7 @@ sub populate_topics_table
 
 		#Extract the module name from the text.
 
-		for split(/\n/, $text)
+		for $_ split(/\n/, $text)
 		{
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 			say $module_name;
