@@ -169,7 +169,7 @@ sub populate_topics_table
 		#Extract the module name from the text.
 
 		$module_name		= ($text =~ /o (.+):\\n/) ? $1 : '-';
-		say "$title: " . join(', ', @module_name);
+		say "$title: " . join(', ', $module_name);
 	}
 
 	$$pad{$table_name}	= $self -> read_table($table_name);
