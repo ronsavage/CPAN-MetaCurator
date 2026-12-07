@@ -144,6 +144,7 @@ sub populate_topics_table
 	my(@lines);
 	my($module_name);
 	my($pre);
+	my($skip_pre);
 	my($text, $title, $temp_text, $temp_title);
 
 	for my $index (0 .. $#$data)
@@ -177,15 +178,13 @@ sub populate_topics_table
 		{
 			if ($text =~ /<pre>/)
 			{
-				$skip = 1;
-				next;
+				$skip_pre = 1; next;
 			}
 			else if ($text =~ /<\/pre>/)
 			{
-				$skip = 0;
-				next;
+				$skip_pre = 0; next;
 			}
-			else if ($skip)
+			else if ($skip_pre)
 			{
 				next;
 			}
