@@ -162,11 +162,14 @@ sub populate_topics_table
 
 		$$record{parent_id}	= $root_id;
 		$text				= $1 if ($text =~ m/^\"\"\"\n(.+)$/s);
-		$module_name		= $1 if ($text =~ /^o (.+):$/);
-		say "$title: $module_name";
 		$$record{text}		= $text;
 		$$record{title}		= $title;
 		$id					= $self -> insert_hashref($table_name, $record);
+
+		#Extract the module name from the text.
+
+		$module_name		= ($text =~ /^o (.+):$/) ? $1 : '';
+		say "$title: $module_name" if ($module_name ne ''_;
 	}
 
 	$$pad{$table_name}	= $self -> read_table($table_name);
