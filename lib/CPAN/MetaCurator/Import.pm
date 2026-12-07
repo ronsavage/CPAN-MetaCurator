@@ -180,11 +180,11 @@ sub populate_topics_table
 			{
 				$skip_pre = 1; next;
 			}
-			else if ($text =~ /<\/pre>/)
+			elsif ($text =~ /<\/pre>/)
 			{
 				$skip_pre = 0; next;
 			}
-			else if ($skip_pre)
+			elsif ($skip_pre)
 			{
 				next;
 			}
