@@ -145,7 +145,7 @@ sub populate_topics_table
 	my($module_name);
 	my($pre);
 	my($skip_pre);
-	my($text, $title, $temp_text, $temp_title);
+	my($temp_text, $text, $title, %title, $temp_title);
 
 	for my $index (0 .. $#$data)
 	{
@@ -169,6 +169,7 @@ sub populate_topics_table
 		$$record{text}		= $text;
 		$$record{title}		= $title;
 		$id					= $self -> insert_hashref($table_name, $record);
+		$title{$title}		= [$id];
 
 		# Extract the module name from the text.
 
@@ -195,12 +196,14 @@ sub populate_topics_table
 
 			$count++;
 
-			say "\t\t$title" if ($count == 1);
-			say $module_name;
-			say '-' x 50;
+			push @$title{$title}, $module_name;
 		}
+	}
 
-		say '=' x 50;
+	for $title (sort keys %title)
+	{
+		say sprintf('%30s, $title: '), join(', ', @{$title{$title} });
+		say '-' x 50;
 	}
 
 	$$pad{$table_name}	= $self -> read_table($table_name);
