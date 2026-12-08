@@ -202,7 +202,7 @@ sub populate_topics_table
 
 	for $title (sort keys %title)
 	{
-		say sprintf('%30s, $title: '), join(', ', @{$title{$title} });
+		say sprintf('%30s: ', $title), join(', ', @{$title{$title} });
 		say '-' x 50;
 	}
 
