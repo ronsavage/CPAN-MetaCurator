@@ -140,7 +140,7 @@ sub populate_topics_table
 	my($regexp)		= $self -> get_special_para_names_regexp($pad);
 
 	my($count);
-	my($id);
+	my($id, %id);
 	my(@lines);
 	my($module_name);
 	my($pre);
@@ -168,8 +168,11 @@ sub populate_topics_table
 		$text				= $1 if ($text =~ m/^\"\"\"\n(.+)$/s);
 		$$record{text}		= $text;
 		$$record{title}		= $title;
-		$id					= $self -> insert_hashref($table_name, $record);
-		$title{$title}		= [$id];
+		$id{$title}			= $self -> insert_hashref($table_name, $record);
+
+		# Skip TheCharacterGuide|TheEUNormGuide|etc.
+
+		next if ($title =~ /The.+Guide/);
 
 		# Extract the module name from the text.
 
@@ -196,12 +199,14 @@ sub populate_topics_table
 
 			$count++;
 
+			push @{$title{$title} }, $id{$title} if ($count == 1);
 			push @{$title{$title} }, $module_name;
 		}
 	}
 
 	for $title (sort keys %title)
 	{
+		$$record{parent_id}	= $root_id;
 		say sprintf('%30s: ', $title), join(', ', @{$title{$title} });
 		say '-' x 50;
 	}
