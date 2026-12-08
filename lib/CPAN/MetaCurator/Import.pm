@@ -196,7 +196,7 @@ sub populate_topics_table
 
 			$count++;
 
-			push @$title{$title}, $module_name;
+			push @{$title{$title} }, $module_name;
 		}
 	}
 
