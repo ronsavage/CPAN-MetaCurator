@@ -337,7 +337,7 @@ sub get_special_para_names_regexps
 		}
 	}
 
-	return [@returns];
+	return @returns;
 
 } # End of get_special_para_names_regexps.
 
