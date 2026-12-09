@@ -126,6 +126,30 @@ sub populate_constants_table
 
 # -----------------------------------------------
 
+sub populate_modules_table
+{
+	my($self, $module_names)	= @_;
+	my($table_name)				= 'modules';
+	my($record_count)			= 0;
+
+	my($record);
+
+	for (sort keys %$module_names)
+	{
+		$record_count++;
+
+		$record{name} = $_;
+
+		$self -> insert_hashref($table_name, $record);
+
+	}
+
+	$self -> logger -> info("Populated '$table_name'. Record count: $record_count");
+
+}	# End of populate_modules_table.
+
+# -----------------------------------------------
+
 sub populate_topics_table
 {
 	my($self)		= @_;
@@ -142,7 +166,6 @@ sub populate_topics_table
 	my($pad)		= $self -> pad; # For temporary use, during import.
 	my(@regexp)		= $self -> get_special_para_names_regexps($pad);
 
-	my($count);
 	my($id, %id);
 	my(@lines);
 	my($module_name, %module_names);
@@ -158,7 +181,7 @@ sub populate_topics_table
 		# Skip FAQ|...|TableOfContents.
 		# See data/cpan.metacurator.constants.csv.
 
-		if ($title =~ $regexp[1])
+		if ($title =~ $regexp[0])
 		{
 			$self -> logger -> warn("Skipping paragraph: $1");
 
@@ -179,11 +202,9 @@ sub populate_topics_table
 		# Skip Acronyms|...|The.+Guide.
 		# See data/cpan.metacurator.constants.csv.
 
-		next if ($title =~ $regexp[2]);
+		next if ($title =~ $regexp[1]);
 
 		# Extract the module name from the text.
-
-		$count = 0;
 
 		for (split(/\n/, $text) )
 		{
@@ -204,13 +225,11 @@ sub populate_topics_table
 
 			# Skip 'See also'.
 
-			next if ($module_name =~ $regexp[3]);
+			next if ($module_name =~ $regexp[2]);
 
-			# It is common for a module to be named in more than 1 topic.
+			# Note: It is common for a module to be named in more than 1 topic.
 
-			$count++;
-
-			$module_names{$module_name} = $id{$title};
+			$module_names{$module_name} = $id{$title}; # id is not used in modules table, yet.
 		}
 	}
 

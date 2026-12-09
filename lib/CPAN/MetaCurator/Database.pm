@@ -323,22 +323,14 @@ sub get_special_para_names_regexps
 {
 	my($self, $pad)		= @_;
 	$$pad{constants}	= $self -> read_table('constants');
-	my($count)			= 0;
 
-	my(@special_para_names);
 	my(@returns);
 
-	push @returns, 'Not used';
-
-	for my $row (@{$$pad{constants} })
+	for my $row (sort @{$$pad{constants} })
 	{
 		if ($$row{name} =~ /special_para_names_\d/)
 		{
-			$count++;
-
-			$special_para_names[$count] = $$row{value} if ($$row{name} =~ /special_para_names_\d/);
-
-			push @returns, qr/($special_para_names[$count])/o;
+			push @returns, qr/($$row{value})/o;
 		}
 	}
 
