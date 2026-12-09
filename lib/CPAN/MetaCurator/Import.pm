@@ -200,14 +200,14 @@ sub populate_topics_table
 		# Skip Acronyms|...|The.+Guide.
 		# See data/cpan.metacurator.constants.csv.
 
-		say $title;
-
 		if ($title =~ $regexp[1])
 		{
 			$self -> logger -> warn("Skipping paragraph: $1");
 
 			next;
 		}
+
+		say $title;
 
 		# Extract the module name from the text.
 
