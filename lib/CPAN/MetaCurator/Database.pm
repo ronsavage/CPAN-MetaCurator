@@ -330,15 +330,15 @@ sub get_special_para_names_regexps
 	{
 		if ($$row{name} =~ /special_para_names_0/)
 		{
-			$regexps[0], qr/($$row{value})/o;
+			$regexps[0] = qr/($$row{value})/o;
 		}
 		elsif ($$row{name} =~ /special_para_names_1/)
 		{
-			$regexps[1], qr/($$row{value})/o;
+			$regexps[1] = qr/($$row{value})/o;
 		}
 		elsif ($$row{name} =~ /special_para_names_2/)
 		{
-			$regexps[2], qr/($$row{value})/o;
+			$regexps[2] = qr/($$row{value})/o;
 		}
 	}
 
