@@ -228,8 +228,6 @@ sub populate_topics_table
 
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
-			say "index: $index: title: $title. module_name: $module_name" if ($module_name eq '2FA');
-
 			# Skip 'See also'.
 			# See data/cpan.metacurator.constants.csv.
 
@@ -239,6 +237,8 @@ sub populate_topics_table
 
 				next;
 			}
+
+			say "index: $index: title: $title. module_name: $module_name" if ($module_name eq '2FA');
 
 			# Note: It is common for a module to be listed under more than 1 topic.
 			# Thus, id is not used in modules table, yet.
