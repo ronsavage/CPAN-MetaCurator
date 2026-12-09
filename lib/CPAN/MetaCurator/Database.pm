@@ -323,7 +323,7 @@ sub get_special_para_names_regexps
 {
 	my($self, $pad)		= @_;
 	$$pad{constants}	= $self -> read_table('constants');
-	my(count)			= 0;
+	my($count)			= 0;
 
 	my(@special_para_names);
 	my(@returns);
