@@ -228,6 +228,8 @@ sub populate_topics_table
 
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
+			say "index: $index: title: $title. module_name: $module_name" if ($module_name eq '2FA');
+
 			# Skip 'See also'.
 			# See data/cpan.metacurator.constants.csv.
 
