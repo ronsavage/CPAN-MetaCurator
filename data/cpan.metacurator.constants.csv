@@ -2,9 +2,9 @@ name,value
 domain_name,savage.net.au
 encoding,:encoding(UTF-8)
 logo_path,/assets/images/local/rons.logo.png
-special_para_names_0,FAQ|GettingStarted|MainMenu|TableOfContents
-special_para_names_1,Acronyms|ChangeLog.|SampleCode|ScamDefences|The.+Guide
-special_para_names_2,See also
+special_para_names_1,FAQ|GettingStarted|MainMenu|TableOfContents
+special_para_names_2,Acronyms|ChangeLog.|SampleCode|ScamDefences|The.+Guide
+special_para_names_3,See also
 time_zone,Australia/Melbourne
 title_font_path,/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf
 title_font_size,16

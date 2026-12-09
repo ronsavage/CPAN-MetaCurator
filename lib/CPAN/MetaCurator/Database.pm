@@ -323,21 +323,26 @@ sub get_special_para_names_regexps
 {
 	my($self, $pad)		= @_;
 	$$pad{constants}	= $self -> read_table('constants');
+	my(count)			= 0;
 
 	my(@special_para_names);
 	my(@returns);
 
+	push @returns, 'Not used';
+
 	for my $row (@{$$pad{constants} })
 	{
-		for my $count (0 .. 2)
+		if ($$row{name} =~ /special_para_names_\d/)
 		{
-			$special_para_names[$count] = $$row{value} if ($$row{name} eq "special_para_names_$count");
+			$count++;
 
-			push @returns, qr/($special_para_names[0])/o;
+			$special_para_names[$count] = $$row{value} if ($$row{name} =~ /special_para_names_\d/);
+
+			push @returns, qr/($special_para_names[$count])/o;
 		}
 	}
 
-	return @returns;
+	return @returns; # No need for an array ref when $#ara == 2.
 
 } # End of get_special_para_names_regexps.
 
