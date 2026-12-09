@@ -93,9 +93,12 @@ sub populate_all_tables
 	# Note: populate_topics_table() reads the constants table, so the latter must be populated first.
 
 	$self -> populate_constants_table($csv);
-	$self -> populate_topics_table;
 
-	$self -> logger -> info('Populated some tables');
+	my($module_names} = $self -> populate_topics_table;
+
+	$self -> populate_modules_table($module_names);
+
+	$self -> logger -> info('Populated tables: constants, modules, topics');
 	$self -> logger -> info('-' x 50);
 
 	# Return 0 for OK and 1 for error.
@@ -145,7 +148,7 @@ sub populate_topics_table
 	my($module_name, %module_names);
 	my($pre);
 	my($skip_pre);
-	my($temp_text, $text, $title, %title, $temp_title);
+	my($temp_text, $text, $title, $temp_title);
 
 	for my $index (0 .. $#$data)
 	{
@@ -201,31 +204,20 @@ sub populate_topics_table
 
 			next if ($module_name =~ /European|ISO |Regulation |rfc|See also/);
 
+			# It is common for a module to be named in more than 1 topic.
+
 			$count++;
 
-			$module_names{$module_name} = 0 if (! defined $module_names{$module_name});
-			$module_names{$module_name}++;
-
-			say "Warning: Duplicate module name: $module_name" if ($module_names{$module_name} == 2);
-
-			push @{$title{$title} }, $id{$title} if ($count == 1);
-			push @{$title{$title} }, $module_name;
+			$module_names{$module_name} = $id{$title};
 		}
 	}
-
-=pod
-	for $title (sort keys %title)
-	{
-		$$record{parent_id}	= $root_id;
-		say sprintf('%30s: ', $title), join(', ', @{$title{$title} });
-		say '-' x 50;
-	}
-=cut
 
 	$$pad{$table_name}	= $self -> read_table($table_name);
 	my($record_count)	= $#{$$pad{$table_name} } + 1;
 
 	$self -> logger -> info("Populated '$table_name'. Record count: $record_count");
+
+	return {%module_names};
 
 } # End of populate_topics_table;
 
