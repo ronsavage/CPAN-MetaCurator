@@ -334,7 +334,7 @@ sub get_special_para_names_regexps
 		}
 	}
 
-	return @returns; # No need for an array ref when $#ara == 2.
+	return @returns; # No need for an array ref when $#ara only == 2.
 
 } # End of get_special_para_names_regexps.
 

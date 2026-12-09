@@ -165,6 +165,8 @@ sub populate_topics_table
 	my($pad)		= $self -> pad; # For temporary use, during import.
 	my(@regexp)		= $self -> get_special_para_names_regexps($pad);
 
+	say map{"Regexp: $_"} @regexp;
+
 	my($id, %id);
 	my(@lines);
 	my($module_name, %module_names);
