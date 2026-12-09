@@ -184,7 +184,7 @@ sub populate_topics_table
 
 		if ($title =~ $regexp[0])
 		{
-			$self -> logger -> warn("Skipping paragraph: $1");
+			$self -> logger -> warn("Skipping paragraph: $1 (case 0)");
 
 			next;
 		}
@@ -202,7 +202,7 @@ sub populate_topics_table
 
 		if ($title =~ $regexp[1])
 		{
-			$self -> logger -> warn("Skipping paragraph: $1");
+			$self -> logger -> warn("Skipping paragraph: $1 (case 1)");
 
 			next;
 		}
@@ -233,7 +233,7 @@ sub populate_topics_table
 
 			if ($title =~ $regexp[2])
 			{
-				$self -> logger -> warn("Skipping paragraph: $1");
+				$self -> logger -> warn("Skipping paragraph: $1 (case 2)");
 
 				next;
 			}
