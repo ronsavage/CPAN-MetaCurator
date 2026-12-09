@@ -328,21 +328,27 @@ sub get_special_para_names_regexps
 
 	for my $row (@{$$pad{constants} })
 	{
+		say "name: $$row{name}";
+
 		if ($$row{name} =~ /special_para_names_0/)
 		{
+			say "Branch 0";
 			$regexps[0] = qr/($$row{value})/o;
 		}
 		elsif ($$row{name} =~ /special_para_names_1/)
 		{
+			say "Branch 1";
 			$regexps[1] = qr/($$row{value})/o;
 		}
 		elsif ($$row{name} =~ /special_para_names_2/)
 		{
+			say "Branch 2";
 			$regexps[2] = qr/($$row{value})/o;
 		}
 	}
 
-	say map{"2: Regexp: $_"} @regexps;
+	say map{"2: Regexp: $_ (unsorted)"} @regexps;
+	say map{"2: Regexp: $_ (sorted)"} sort @regexps;
 
 	return @regexps; # No need for an array ref when $#ara only == 2.
 
