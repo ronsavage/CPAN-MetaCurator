@@ -324,17 +324,21 @@ sub get_special_para_names_regexps
 	my($self, $pad)		= @_;
 	$$pad{constants}	= $self -> read_table('constants');
 
-	my(@returns);
+	my(@regexps);
 
 	for my $row (sort @{$$pad{constants} })
 	{
 		if ($$row{name} =~ /special_para_names_\d/)
 		{
-			push @returns, qr/($$row{value})/o;
+			push @regexps, qr/($$row{value})/o;
+
+			say "1: Row{name}: $$row{name}. Regexp: $regexps[$#regexps]";
 		}
 	}
 
-	return @returns; # No need for an array ref when $#ara only == 2.
+	say map{"2: Regexp: $_"} @regexps;
+
+	return @regexps; # No need for an array ref when $#ara only == 2.
 
 } # End of get_special_para_names_regexps.
 

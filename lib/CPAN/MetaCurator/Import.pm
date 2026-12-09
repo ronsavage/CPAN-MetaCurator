@@ -163,9 +163,9 @@ sub populate_topics_table
 
 	my($root_id)	= $self -> insert_hashref($table_name, $record);
 	my($pad)		= $self -> pad; # For temporary use, during import.
-	my(@regexp)		= $self -> get_special_para_names_regexps($pad);
+	my(@regexps)	= $self -> get_special_para_names_regexps($pad);
 
-	say map{"Regexp: $_"} @regexp;
+	say map{"3: Regexp: $_"} @regexps;
 
 	my($id, %id);
 	my(@lines);
@@ -184,7 +184,7 @@ sub populate_topics_table
 		# Skip FAQ|...|TableOfContents.
 		# See data/cpan.metacurator.constants.csv.
 
-		if ($title =~ $regexp[0])
+		if ($title =~ $regexps[0])
 		{
 			$self -> logger -> warn("Skipping paragraph: $1 (case 0)");
 
@@ -202,7 +202,7 @@ sub populate_topics_table
 		# Skip Acronyms|...|The.+Guide.
 		# See data/cpan.metacurator.constants.csv.
 
-		if ($title =~ $regexp[1])
+		if ($title =~ $regexps[1])
 		{
 			$self -> logger -> warn("Skipping paragraph: $1 (case 1)");
 
@@ -233,7 +233,7 @@ sub populate_topics_table
 			# Skip 'See also'.
 			# See data/cpan.metacurator.constants.csv.
 
-			if ($title =~ $regexp[2])
+			if ($title =~ $regexps[2])
 			{
 				$self -> logger -> warn("Skipping paragraph: $1 (case 2)");
 
