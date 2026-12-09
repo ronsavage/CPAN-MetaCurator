@@ -230,7 +230,7 @@ sub populate_topics_table
 			# Skip 'See also'.
 			# See data/cpan.metacurator.constants.csv.
 
-			if ($title =~ $regexp[1])
+			if ($title =~ $regexp[2])
 			{
 				$self -> logger -> warn("Skipping paragraph: $1");
 
