@@ -137,7 +137,7 @@ sub populate_modules_table
 	{
 		$record_count++;
 
-		$record{name} = $_;
+		$$record{name} = $_;
 
 		$self -> insert_hashref($table_name, $record);
 
