@@ -348,9 +348,9 @@ sub get_special_para_names_regexps
 	}
 
 	say map{"2: Regexp: $_ (unsorted)"} @regexps;
-	say;
+	say '';
 	say map{"2: Regexp: $_ (sorted)"} sort @regexps;
-	say;
+	say '';
 
 	return @regexps; # No need for an array ref when $#ara only == 2.
 
