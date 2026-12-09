@@ -202,7 +202,9 @@ sub populate_topics_table
 
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
-			next if ($module_name =~ /European|ISO |Regulation |rfc|See also/);
+			# Skip 'See also'.
+
+			next if ($module_name =~ $regexp[2]);
 
 			# It is common for a module to be named in more than 1 topic.
 
