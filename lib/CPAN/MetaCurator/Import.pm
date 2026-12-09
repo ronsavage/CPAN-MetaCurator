@@ -203,10 +203,10 @@ sub populate_topics_table
 
 			$count++;
 
-			$module_names{$module} = 0 if (! defined $module_names{$module});
-			$module_names{$module}++;
+			$module_names{$module_name} = 0 if (! defined $module_names{$module_name});
+			$module_names{$module_name}++;
 
-			say "Warning: Duplicate module name: $module_name" if ($module_names{$module} == 2);
+			say "Warning: Duplicate module name: $module_name" if ($module_names{$module_name} == 2);
 
 			push @{$title{$title} }, $id{$title} if ($count == 1);
 			push @{$title{$title} }, $module_name;
