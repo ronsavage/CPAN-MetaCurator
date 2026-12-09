@@ -240,7 +240,7 @@ sub populate_topics_table
 				next;
 			}
 
-			say "index: $index: title: $title. module_name: $module_name" if ($module_name eq '2FA');
+			#say "index: $index: title: $title. module_name: $module_name" if ($module_name eq '2FA');
 
 			# Note: It is common for a module to be listed under more than 1 topic.
 			# Thus, id is not used in modules table, yet.

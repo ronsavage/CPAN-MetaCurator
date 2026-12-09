@@ -326,7 +326,7 @@ sub get_special_para_names_regexps
 
 	my(@regexps);
 
-	for my $row (sort @{$$pad{constants} })
+	for my $row (sort {$$pad{constants}{name}{$a} cmp $$pad{constants}{name}{$b} } @{$$pad{constants} })
 	{
 		if ($$row{name} =~ /special_para_names_\d/)
 		{
