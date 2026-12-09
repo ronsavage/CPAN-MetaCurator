@@ -333,7 +333,7 @@ sub get_special_para_names_regexps
 		$special_para_names[2] = $$row{value} if ($$row{name} eq 'special_para_names_2');
 	}
 
-	return [qr/($special_para_names[0])/o, qr/($special_para_names[1])/o, qr/($special_para_names[2])];
+	return [qr/($special_para_names[0])/o, qr/($special_para_names[1])/o, qr/($special_para_names[2])/o];
 
 } # End of get_special_para_names_regexps.
 
