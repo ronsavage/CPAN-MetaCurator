@@ -137,7 +137,7 @@ sub populate_topics_table
 
 	my($root_id)	= $self -> insert_hashref($table_name, $record);
 	my($pad)		= $self -> pad; # For temporary use, during import.
-	my($regexp)		= $self -> get_special_para_names_regexp($pad);
+	my(@regexp)		= @{$self -> get_special_para_names_regexps($pad)};
 
 	my($count);
 	my($id, %id);
@@ -152,7 +152,10 @@ sub populate_topics_table
 		$text	= $$data[$index]{text};
 		$title	= $$data[$index]{title};
 
-		if ($title =~ $regexp)
+		# Skip FAQ|...|TableOfContents.
+		# See data/cpan.metacurator.constants.csv.
+
+		if ($title =~ $regexp[0])
 		{
 			$self -> logger -> warn("Skipping paragraph: $1");
 
@@ -170,9 +173,10 @@ sub populate_topics_table
 		$$record{title}		= $title;
 		$id{$title}			= $self -> insert_hashref($table_name, $record);
 
-		# Skip TheCharacterGuide|TheEUNormGuide|etc.
+		# Skip Acronyms|...|The.+Guide.
+		# See data/cpan.metacurator.constants.csv.
 
-		next if ($title =~ /The.+Guide/);
+		next if ($title =~ $regexp[1]);
 
 		# Extract the module name from the text.
 

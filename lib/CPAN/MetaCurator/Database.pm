@@ -319,21 +319,22 @@ sub build_tree
 
 # -----------------------------------------------
 
-sub get_special_para_names_regexp
+sub get_special_para_names_regexps
 {
 	my($self, $pad)		= @_;
 	$$pad{constants}	= $self -> read_table('constants');
 
-	my($special_para_names);
+	my(@special_para_names);
 
 	for my $row (@{$$pad{constants} })
 	{
-		$special_para_names = $$row{value} if ($$row{name} eq 'special_para_names');
+		$special_para_names[0] = $$row{value} if ($$row{name} eq 'special_para_names_0');
+		$special_para_names[1] = $$row{value} if ($$row{name} eq 'special_para_names_1');
 	}
 
-	return qr/($special_para_names)/o;
+	return [qr/($special_para_names[0])/o, qr/($special_para_names[1])/o];
 
-} # End of get_special_para_names_regexp.
+} # End of get_special_para_names_regexps.
 
 # -----------------------------------------------
 
