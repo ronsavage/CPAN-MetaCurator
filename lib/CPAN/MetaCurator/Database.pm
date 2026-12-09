@@ -326,13 +326,19 @@ sub get_special_para_names_regexps
 
 	my(@regexps);
 
-	for my $row (sort {$$a{name} cmp $$b{name} } @{$$pad{constants} })
+	for my $row (@{$$pad{constants} })
 	{
-		if ($$row{name} =~ /special_para_names_\d/)
+		if ($$row{name} =~ /special_para_names_0/)
 		{
-			push @regexps, qr/($$row{value})/o;
-
-			say "1: Row{name}: $$row{name}. Regexp: $regexps[$#regexps]";
+			$regexps[0], qr/($$row{value})/o;
+		}
+		elsif ($$row{name} =~ /special_para_names_1/)
+		{
+			$regexps[1], qr/($$row{value})/o;
+		}
+		elsif ($$row{name} =~ /special_para_names_2/)
+		{
+			$regexps[2], qr/($$row{value})/o;
 		}
 	}
 
