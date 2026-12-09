@@ -94,7 +94,7 @@ sub populate_all_tables
 
 	$self -> populate_constants_table($csv);
 
-	my($module_names} = $self -> populate_topics_table;
+	my($module_names) = $self -> populate_topics_table;
 
 	$self -> populate_modules_table($module_names);
 
