@@ -131,8 +131,7 @@ sub populate_modules_table
 	my($self, $module_names)	= @_;
 	my($table_name)				= 'modules';
 	my($record_count)			= 0;
-
-	my(%record);
+	my($record)					= {};
 
 	for (sort keys %$module_names)
 	{
