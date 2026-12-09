@@ -174,8 +174,10 @@ sub populate_topics_table
 
 	for my $index (0 .. $#$data)
 	{
-		$text	= $$data[$index]{text};
-		$title	= $$data[$index]{title};
+		$text		= $$data[$index]{text};
+		$title		= $$data[$index]{title};
+		$temp_text	= $text		|| '';
+		$temp_title	= $title	|| '';
 
 		# Skip FAQ|...|TableOfContents.
 		# See data/cpan.metacurator.constants.csv.
@@ -187,9 +189,6 @@ sub populate_topics_table
 			next;
 		}
 
-		$temp_text	= $text		|| '';
-		$temp_title	= $title	|| '';
-
 		#$self -> logger -> warn("Skipping paragraph: temp_text: =>$temp_text<=. temp_title: =>$temp_title<="), next if (! ($temp_text && $temp_title) );
 
 		$$record{parent_id}	= $root_id;
@@ -200,6 +199,8 @@ sub populate_topics_table
 
 		# Skip Acronyms|...|The.+Guide.
 		# See data/cpan.metacurator.constants.csv.
+
+		say $title;
 
 		if ($title =~ $regexp[1])
 		{
