@@ -201,7 +201,12 @@ sub populate_topics_table
 		# Skip Acronyms|...|The.+Guide.
 		# See data/cpan.metacurator.constants.csv.
 
-		next if ($title =~ $regexp[1]);
+		if ($title =~ $regexp[1])
+		{
+			$self -> logger -> warn("Skipping paragraph: $1");
+
+			next;
+		}
 
 		# Extract the module name from the text.
 
@@ -223,12 +228,19 @@ sub populate_topics_table
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
 			# Skip 'See also'.
+			# See data/cpan.metacurator.constants.csv.
 
-			next if ($module_name =~ $regexp[2]);
+			if ($title =~ $regexp[1])
+			{
+				$self -> logger -> warn("Skipping paragraph: $1");
 
-			# Note: It is common for a module to be named in more than 1 topic.
+				next;
+			}
 
-			$module_names{$module_name} = $id{$title}; # id is not used in modules table, yet.
+			# Note: It is common for a module to be listed under more than 1 topic.
+			# Thus, id is not used in modules table, yet.
+
+			$module_names{$module_name} = $id{$title};
 		}
 	}
 
