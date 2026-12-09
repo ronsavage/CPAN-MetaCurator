@@ -142,7 +142,7 @@ sub populate_topics_table
 	my($count);
 	my($id, %id);
 	my(@lines);
-	my($module_name);
+	my($module_name, %module_names);
 	my($pre);
 	my($skip_pre);
 	my($temp_text, $text, $title, %title, $temp_title);
@@ -203,17 +203,24 @@ sub populate_topics_table
 
 			$count++;
 
+			$module_names{$module} = 0 if (! defined $module_names{$module});
+			$module_names{$module}++;
+
+			say "Warning: Duplicate module name: $module_name" if ($module_names{$module} == 2);
+
 			push @{$title{$title} }, $id{$title} if ($count == 1);
 			push @{$title{$title} }, $module_name;
 		}
 	}
 
+=pod
 	for $title (sort keys %title)
 	{
 		$$record{parent_id}	= $root_id;
 		say sprintf('%30s: ', $title), join(', ', @{$title{$title} });
 		say '-' x 50;
 	}
+=cut
 
 	$$pad{$table_name}	= $self -> read_table($table_name);
 	my($record_count)	= $#{$$pad{$table_name} } + 1;
