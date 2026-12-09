@@ -325,15 +325,19 @@ sub get_special_para_names_regexps
 	$$pad{constants}	= $self -> read_table('constants');
 
 	my(@special_para_names);
+	my(@returns);
 
 	for my $row (@{$$pad{constants} })
 	{
-		$special_para_names[0] = $$row{value} if ($$row{name} eq 'special_para_names_0');
-		$special_para_names[1] = $$row{value} if ($$row{name} eq 'special_para_names_1');
-		$special_para_names[2] = $$row{value} if ($$row{name} eq 'special_para_names_2');
+		for my $count (0 .. 2)
+		{
+			$special_para_names[$count] = $$row{value} if ($$row{name} eq "special_para_names_$count");
+
+			push @returns, qr/($special_para_names[0])/o;
+		}
 	}
 
-	return [qr/($special_para_names[0])/o, qr/($special_para_names[1])/o, qr/($special_para_names[2])/o];
+	return [@returns];
 
 } # End of get_special_para_names_regexps.
 
