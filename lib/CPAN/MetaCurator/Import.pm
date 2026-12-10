@@ -140,7 +140,6 @@ sub populate_modules_table
 		$$record{name} = $_;
 
 		$self -> insert_hashref($table_name, $record);
-
 	}
 
 	$self -> logger -> info("Populated '$table_name'. Record count: $record_count");
@@ -164,8 +163,6 @@ sub populate_topics_table
 	my($root_id)	= $self -> insert_hashref($table_name, $record);
 	my($pad)		= $self -> pad; # For temporary use, during import.
 	my(@regexps)	= $self -> get_special_para_names_regexps($pad);
-
-	say map{"3: Regexp: $_"} @regexps;
 
 	my($id, %id);
 	my(@lines);
