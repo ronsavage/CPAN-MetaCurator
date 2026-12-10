@@ -162,7 +162,7 @@ sub populate_topics_table
 
 	my($root_id)	= $self -> insert_hashref($table_name, $record);
 	my($pad)		= $self -> pad; # For temporary use, during import.
-	my(@regexps)	= $self -> get_special_para_names_regexps($pad);
+	my(@regexps)	= $self -> get_special_names_regexps($pad);
 
 	my($id, %id);
 	my(@lines);

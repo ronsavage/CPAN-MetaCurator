@@ -319,7 +319,7 @@ sub build_tree
 
 # -----------------------------------------------
 
-sub get_special_para_names_regexps
+sub get_special_names_regexps
 {
 	my($self, $pad)		= @_;
 	$$pad{constants}	= $self -> read_table('constants');
@@ -330,15 +330,15 @@ sub get_special_para_names_regexps
 	{
 		# Resist the urge to sort the constants & make this a loop 0 .. 2. I could not get it to work.
 
-		if ($$row{name} =~ /special_para_names_0/)
+		if ($$row{name} =~ /special_names_0/)
 		{
 			$regexps[0] = qr/($$row{value})/o;
 		}
-		elsif ($$row{name} =~ /special_para_names_1/)
+		elsif ($$row{name} =~ /special_names_1/)
 		{
 			$regexps[1] = qr/($$row{value})/o;
 		}
-		elsif ($$row{name} =~ /special_para_names_2/)
+		elsif ($$row{name} =~ /special_names_2/)
 		{
 			$regexps[2] = qr/($$row{value})/o;
 		}
@@ -346,7 +346,7 @@ sub get_special_para_names_regexps
 
 	return sort @regexps;
 
-} # End of get_special_para_names_regexps.
+} # End of get_special_names_regexps.
 
 # -----------------------------------------------
 

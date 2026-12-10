@@ -81,7 +81,7 @@ sub fix_camel_case
 	my($self)	= @_;
 	my($data)	= $self -> read_tiddlers_file;
 	my($pad)	= $self -> pad;
-	my($regexp)	= $self -> get_special_para_names_regexp($pad);
+	my(@regexp)	= $self -> get_special_names_regexp($pad);
 	my($topics)	= $self -> read_table('topics');
 	my($count)	= 0;
 
@@ -97,7 +97,7 @@ sub fix_camel_case
 		$text	= $$item{text};
 		$title	= $$item{title};
 
-		next if ($title =~ $regexp);
+		next if ($title =~ $regexp[0]);
 
 		$count++;
 
@@ -130,10 +130,10 @@ sub fix_camel_case
 
 sub report
 {
-	my($self)	= @_;
-	my($data)	= $self -> read_tiddlers_file;
-	my($pad)	= $self -> pad;
-	my($regexp)	= $self -> get_special_para_names_regexp($pad);
+	my($self)		= @_;
+	my($data)		= $self -> read_tiddlers_file;
+	my($pad)		= $self -> pad;
+	my($regexps)	= $self -> get_special_names_regexp($pad);
 
 	my($text, $title);
 
@@ -142,7 +142,7 @@ sub report
 		$text	= $$data[$index]{text};
 		$title	= $$data[$index]{title};
 
-		if ($title =~ $regexp)
+		if ($title =~ $regexps[0])
 		{
 			$self -> logger -> warn("Skipping paragraph: $1");
 

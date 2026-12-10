@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo Takes about 18 secs to run
+echo Takes about 12 secs to run
 
 cd $HOME/perl.modules/CPAN-MetaCurator
 
