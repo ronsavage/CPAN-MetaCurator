@@ -225,7 +225,7 @@ sub populate_topics_table
 
 			$module_name = ($_ =~ /^o (.+):$/) ? $1 : next;
 
-			# Skip 'See also'.
+			# Skip 'See also'. This is a fake module name, not a topic name!
 			# See data/cpan.metacurator.constants.csv.
 
 			if ($module_name =~ $regexps[2])

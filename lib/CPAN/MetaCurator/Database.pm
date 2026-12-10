@@ -341,8 +341,6 @@ sub get_special_names_regexps
 		elsif ($$row{name} =~ /special_names_2/)
 		{
 			$regexps[2] = qr/($$row{value})/o;
-
-			say $regexps[2];
 		}
 	}
 
