@@ -201,6 +201,7 @@ sub build_dag_tree
 
 				if ($note_count == 1)
 				{
+					say $line if (! defined $module);
 					$note = Tree::DAG_Node -> new({name => "&#8853; Notes for: $module", attributes => {id => ++$leaf_id, description => '', uri => ''} });
 
 					$daughter -> add_daughter($note);
