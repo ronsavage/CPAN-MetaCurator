@@ -328,6 +328,8 @@ sub get_special_para_names_regexps
 
 	for my $row (@{$$pad{constants} })
 	{
+		# Resist the urge to sort the constants & make this a loop 0 .. 2. I could not get it to work.
+
 		if ($$row{name} =~ /special_para_names_0/)
 		{
 			$regexps[0] = qr/($$row{value})/o;
@@ -342,11 +344,7 @@ sub get_special_para_names_regexps
 		}
 	}
 
-	say map{"2a: Regexp: $_ (unsorted)\n"} @regexps;
-	@regexps = sort @regexps;
-	say map{"2b: Regexp: $_ (sorted)\n"} @regexps;
-
-	return @regexps; # No need for an array ref when $#ara only == 2.
+	return sort @regexps;
 
 } # End of get_special_para_names_regexps.
 
