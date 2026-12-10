@@ -206,8 +206,6 @@ sub populate_topics_table
 			next;
 		}
 
-		say $title;
-
 		# Extract the module name from the text.
 
 		for (split(/\n/, $text) )
