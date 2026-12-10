@@ -228,7 +228,7 @@ sub populate_topics_table
 			# Skip 'See also'.
 			# See data/cpan.metacurator.constants.csv.
 
-			if ($title =~ $regexps[2])
+			if ($module_name =~ $regexps[2])
 			{
 				$self -> logger -> warn("Skipping paragraph: $1 (case 2)");
 
