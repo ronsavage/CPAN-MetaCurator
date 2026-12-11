@@ -12,6 +12,8 @@ use File::Slurper qw/read_lines write_text/;
 
 use File::Spec;
 
+use HTML::Escape 'escape_html';
+
 use Mew;
 
 has -dag_nodetree_path => (Str, default => sub{return ''}, chained => 1);
