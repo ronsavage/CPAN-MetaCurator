@@ -230,7 +230,8 @@ sub populate_topics_table
 
 			if ($module_name =~ $regexps[2])
 			{
-				$self -> logger -> warn("Skipping paragraph: $1 [3. inside populate_topics_table()]");
+				# We don't warn because we are inside a loop, so it produces too many messages.
+				#$self -> logger -> warn("Skipping paragraph: $1 [3. inside populate_topics_table()]");
 
 				next;
 			}

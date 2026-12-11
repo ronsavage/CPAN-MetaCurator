@@ -75,6 +75,7 @@ sub check
 
 # --------------------------------------------------
 # Warning: This does not find all CamelCase usages.
+# Not used.
 
 sub fix_camel_case
 {
