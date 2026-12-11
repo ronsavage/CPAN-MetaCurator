@@ -303,6 +303,8 @@ sub build_tree
 	my(@regexps)	= $self -> get_special_names_regexps($pad);
 	my($root)		= Tree::DAG_Node -> new({name => $$origin{title}, attributes => {id => $leaf_id, description => 'Root'} });
 
+	say '=> ', $regexps[0];
+
 	my($daughter);
 
 	for my $topic (@{$$pad{topics} })
@@ -325,8 +327,6 @@ sub build_tree
 
 		$self -> build_dag_tree($daughter, $pad, $topic);
 	}
-
-	say '=> ', $regexps[0];
 
 	return $root;
 
