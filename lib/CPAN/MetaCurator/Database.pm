@@ -326,6 +326,8 @@ sub build_tree
 		$self -> build_dag_tree($daughter, $pad, $topic);
 	}
 
+	say '=> ', $regexps[0];
+
 	return $root;
 
 } # End of build_tree.
