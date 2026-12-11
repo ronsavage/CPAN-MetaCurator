@@ -312,7 +312,7 @@ sub build_tree
 
 		if ($$topic{title} =~ $regexps[0])
 		{
-			$self -> logger -> warn("Skipping paragraph: $1 (case -1)");
+			$self -> logger -> warn("Skipping paragraph: $1 [4: inside build_tree()]");
 
 			next;
 		}

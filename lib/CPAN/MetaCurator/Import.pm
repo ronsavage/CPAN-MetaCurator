@@ -183,7 +183,7 @@ sub populate_topics_table
 
 		if ($title =~ $regexps[0])
 		{
-			$self -> logger -> warn("Skipping paragraph: $1 (case 0)");
+			$self -> logger -> warn("Skipping paragraph: $1 [1. inside populate_topics_table()]");
 
 			next;
 		}
@@ -201,7 +201,7 @@ sub populate_topics_table
 
 		if ($title =~ $regexps[1])
 		{
-			$self -> logger -> warn("Skipping paragraph: $1 (case 1)");
+			$self -> logger -> warn("Skipping paragraph: $1 [2. inside populate_topics_table()]");
 
 			next;
 		}
@@ -230,7 +230,7 @@ sub populate_topics_table
 
 			if ($module_name =~ $regexps[2])
 			{
-				$self -> logger -> warn("Skipping paragraph: $1 (case 2)");
+				$self -> logger -> warn("Skipping paragraph: $1 [3. inside populate_topics_table()]");
 
 				next;
 			}
