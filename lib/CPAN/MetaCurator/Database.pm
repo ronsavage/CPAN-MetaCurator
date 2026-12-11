@@ -310,9 +310,9 @@ sub build_tree
 		# Skip FAQ|...|TiddlyWikis.
 		# See data/cpan.metacurator.constants.csv.
 
-		say $topic;
+		say $topic{title};
 
-		if ($topic =~ $regexps[0])
+		if ($topic{title} =~ $regexps[0])
 		{
 			$self -> logger -> warn("Skipping paragraph: $1 (case 0)");
 
