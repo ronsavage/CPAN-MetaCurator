@@ -310,16 +310,12 @@ sub build_tree
 		# Skip FAQ|...|TiddlyWikis.
 		# See data/cpan.metacurator.constants.csv.
 
-		say $$topic{title};
-
 		if ($$topic{title} =~ $regexps[0])
 		{
-			$self -> logger -> warn("Skipping paragraph: $1 (case 0)");
+			$self -> logger -> warn("Skipping paragraph: $1 (case -1)");
 
 			next;
 		}
-
-		say "\t", $$topic{title};
 
 		$daughter = Tree::DAG_Node -> new({name => $$topic{title}, attributes => {id => ++$leaf_id, description => 'Topic'} });
 
