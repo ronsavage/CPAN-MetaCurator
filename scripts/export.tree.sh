@@ -10,16 +10,16 @@ declare -x SOURCE=html/cpan.metacurator.tree.html
 declare -x DEST=~/savage.net.au/misc
 
 cp $SOURCE $DEST
-echo Copied $SOURCE to $DEST
+echo 1. Copied $SOURCE to $DEST
 
 declare -x SOURCE=html/cpan.metacurator.help.html
 declare -x DEST=~/savage.net.au/misc
 
 cp $SOURCE $DEST
-echo Copied $SOURCE to $DEST
+echo 2. Copied $SOURCE to $DEST
 
-declare -x SOURCE=~/savage.net.au/misc
+declare -x SOURCE=~/savage.net.au/misc/cpan.metacurator.tree.html
 declare -x DEST=$DH/misc
 
-cp -r $SOURCE $DEST
-echo Copied $SOURCE to $DEST
+cp $SOURCE $DEST
+echo 3. Copied $SOURCE to $DEST

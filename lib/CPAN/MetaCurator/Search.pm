@@ -133,7 +133,7 @@ sub report
 	my($self)		= @_;
 	my($data)		= $self -> read_tiddlers_file;
 	my($pad)		= $self -> pad;
-	my($regexps)	= $self -> get_special_names_regexp($pad);
+	my(@regexps)	= $self -> get_special_names_regexp($pad);
 
 	my($text, $title);
 
