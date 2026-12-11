@@ -55,7 +55,7 @@ sub check
 
 		if ($found)
 		{
-			%found{$name} = true;
+			$found{$name} = true;
 		}
 		else
 		{
