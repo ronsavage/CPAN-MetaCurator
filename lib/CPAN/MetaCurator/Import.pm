@@ -178,7 +178,7 @@ sub populate_topics_table
 		$temp_text	= $text		|| '';
 		$temp_title	= $title	|| '';
 
-		# Skip FAQ|...|TableOfContents.
+		# Skip FAQ|...|TiddlyWikis.
 		# See data/cpan.metacurator.constants.csv.
 
 		if ($title =~ $regexps[0])

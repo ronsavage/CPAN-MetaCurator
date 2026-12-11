@@ -201,7 +201,6 @@ sub build_dag_tree
 
 				if ($note_count == 1)
 				{
-					say $line if (! defined $module);
 					$note = Tree::DAG_Node -> new({name => "&#8853; Notes for: $module", attributes => {id => ++$leaf_id, description => '', uri => ''} });
 
 					$daughter -> add_daughter($note);
@@ -301,12 +300,23 @@ sub build_tree
 	my($self, $pad)	= @_;
 	my($origin)		= shift @{$$pad{topics} }; # I.e.: {id => 1, parent_id => 1, text => 'Root', title => 'MetaCurator'}.
 	$leaf_id		= 0;
+	my(@regexps)	= $self -> get_special_names_regexps($pad);
 	my($root)		= Tree::DAG_Node -> new({name => $$origin{title}, attributes => {id => $leaf_id, description => 'Root'} });
 
 	my($daughter);
 
 	for my $topic (@{$$pad{topics} })
 	{
+		# Skip FAQ|...|TiddlyWikis.
+		# See data/cpan.metacurator.constants.csv.
+
+		if ($topic =~ $regexps[0])
+		{
+			$self -> logger -> warn("Skipping paragraph: $1 (case 0)");
+
+			next;
+		}
+
 		$daughter = Tree::DAG_Node -> new({name => $$topic{title}, attributes => {id => ++$leaf_id, description => 'Topic'} });
 
 		$root -> add_daughter($daughter);
