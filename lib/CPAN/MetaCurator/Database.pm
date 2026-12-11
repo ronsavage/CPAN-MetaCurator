@@ -359,7 +359,7 @@ sub get_special_names_regexps
 		}
 	}
 
-	return sort @regexps;
+	return @regexps;
 
 } # End of get_special_names_regexps.
 
