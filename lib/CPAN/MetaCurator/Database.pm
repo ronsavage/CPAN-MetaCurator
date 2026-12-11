@@ -319,7 +319,7 @@ sub build_tree
 			next;
 		}
 
-		say $$topic{title};
+		say "\t", $$topic{title};
 
 		$daughter = Tree::DAG_Node -> new({name => $$topic{title}, attributes => {id => ++$leaf_id, description => 'Topic'} });
 
