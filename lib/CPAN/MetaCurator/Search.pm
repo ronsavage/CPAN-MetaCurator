@@ -39,8 +39,8 @@ sub check
 
 	my(@names) = read_lines($names_path);
 
-	my($found, @found);
-	my(@not_found);
+	my($found, %found);
+	my(%not_found);
 	my(%seen);
 
 	for my $name (@names)
@@ -55,19 +55,21 @@ sub check
 
 		if ($found)
 		{
-			push @found, $name;
+			%found{$name} = true;
 		}
 		else
 		{
-			push @not_found, $name;
+			$not_found{$name} = true;
 		}
 	}
 
 	$self -> logger -> info('Found:');
-	$self -> logger -> info(Dumper sort @found);
+	$self -> logger -> info(Dumper sort keys %found);
 	$self -> logger -> info('Not found:');
-	$self -> logger -> info(Dumper sort @not_found);
+	$self -> logger -> info(Dumper sort keys %not_found);
 	$self -> logger -> info('check() finished');
+
+	$self -> populate_modules_table(\%not_found);
 
 	return 1; # Success.
 

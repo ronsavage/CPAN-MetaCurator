@@ -455,6 +455,28 @@ sub init_metapackager_db
 
 # -----------------------------------------------
 
+sub populate_modules_table
+{
+	my($self, $module_names)	= @_;
+	my($table_name)				= 'modules';
+	my($record_count)			= 0;
+	my($record)					= {};
+
+	for (sort keys %$module_names)
+	{
+		$record_count++;
+
+		$$record{name} = $_;
+
+		$self -> insert_hashref($table_name, $record);
+	}
+
+	$self -> logger -> info("Populated '$table_name'. Record count: $record_count");
+
+}	# End of populate_modules_table.
+
+# -----------------------------------------------
+
 sub read_csv_file
 {
 	my($self, $path) = @_;
