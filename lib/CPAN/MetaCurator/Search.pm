@@ -48,7 +48,7 @@ sub check
 		$name = ($name =~ /^o (.+):/) ? $1 : '';
 
 		next if (! $name);
-		next if ($name =~ /-TRIAL/);
+		next if ($name =~ /ASSASSIN::4|-TRIAL/);
 		next if ($seen{$name});
 
 		$seen{$name}	= true;
