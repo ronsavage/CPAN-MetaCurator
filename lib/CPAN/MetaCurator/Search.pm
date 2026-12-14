@@ -48,6 +48,7 @@ sub check
 		$name = ($name =~ /^o (.+):/) ? $1 : '';
 
 		next if (! $name);
+		next if ($name =~ /-TRIAL/);
 		next if ($seen{$name});
 
 		$seen{$name}	= true;
