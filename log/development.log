@@ -1,0 +1,35 @@
+[2026-12-20 17:13:03.43218] [1728603] [info] Database.init_db(). Connected to dbi:SQLite:dbname=/home/ron/perl.modules/CPAN-MetaCurator/data/cpan.metacurator.sqlite
+[2026-12-20 17:13:03.43231] [1728603] [info] Dropping all tables
+[2026-12-20 17:13:03.44918] [1728603] [info] Dropped all tables
+[2026-12-20 17:13:03.44928] [1728603] [info] --------------------------------------------------
+[2026-12-20 17:13:03.67804] [1728611] [info] Database.init_db(). Connected to dbi:SQLite:dbname=/home/ron/perl.modules/CPAN-MetaCurator/data/cpan.metacurator.sqlite
+[2026-12-20 17:13:03.67816] [1728611] [info] Creating all tables
+[2026-12-20 17:13:03.69259] [1728611] [info] Created all tables
+[2026-12-20 17:13:03.69264] [1728611] [info] --------------------------------------------------
+[2026-12-20 17:13:03.91779] [1728612] [info] Database.init_db(). Connected to dbi:SQLite:dbname=/home/ron/perl.modules/CPAN-MetaCurator/data/cpan.metacurator.sqlite
+[2026-12-20 17:13:03.91792] [1728612] [info] Populating some tables
+[2026-12-20 17:13:03.91857] [1728612] [info] Start populate_constants_table()
+[2026-12-20 17:13:03.95847] [1728612] [info] Populated 'constants'. Record count: 9
+[2026-12-20 17:13:03.95915] [1728612] [info] Database.init_db(). Connected to dbi:SQLite:dbname=/home/ron/perl.modules/CPAN-MetaCurator/data/cpan.metacurator.sqlite
+[2026-12-20 17:13:04.09902] [1728612] [info] Start populate_topics_table()
+[2026-12-20 17:13:04.11580] [1728612] [warn] Skipping paragraph: Acronyms [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.20963] [1728612] [warn] Skipping paragraph: ChangeLog1 [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.21287] [1728612] [warn] Skipping paragraph: ChangeLog2 [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.31812] [1728612] [warn] Skipping paragraph: FAQ [1. inside populate_topics_table()]
+[2026-12-20 17:13:04.33239] [1728612] [warn] Skipping paragraph: GettingStarted [1. inside populate_topics_table()]
+[2026-12-20 17:13:04.62478] [1728612] [warn] Skipping paragraph: SampleCode [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.63011] [1728612] [warn] Skipping paragraph: ScamDefences [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.69402] [1728612] [warn] Skipping paragraph: TableOfContents [1. inside populate_topics_table()]
+[2026-12-20 17:13:04.71355] [1728612] [warn] Skipping paragraph: TheCharacterGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.71693] [1728612] [warn] Skipping paragraph: TheEUNormGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.72014] [1728612] [warn] Skipping paragraph: TheISOGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.72282] [1728612] [warn] Skipping paragraph: TheLanguageGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.72584] [1728612] [warn] Skipping paragraph: TheOSGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.72972] [1728612] [warn] Skipping paragraph: ThePolicyGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.73355] [1728612] [warn] Skipping paragraph: TheRFCGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.73759] [1728612] [warn] Skipping paragraph: TheWindowGuide [2. inside populate_topics_table()]
+[2026-12-20 17:13:04.73770] [1728612] [warn] Skipping paragraph: TiddlyWikis [1. inside populate_topics_table()]
+[2026-12-20 17:13:04.84680] [1728612] [info] Populated 'topics'. Record count: 223
+[2026-12-20 17:13:18.28700] [1728612] [info] Populated 'modules'. Record count: 6711
+[2026-12-20 17:13:18.28717] [1728612] [info] Populated tables: constants, modules, topics
+[2026-12-20 17:13:18.28725] [1728612] [info] --------------------------------------------------
