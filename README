@@ -11,7 +11,7 @@ http://savage.net.au/, and the corresponding JSTree version of that wiki as well
 Installation of CPAN::MetaCurator
 
 Use the cpan command line client:
-cpanm CPAN::MetaCurator
+cpm install CPAN::MetaCurator
 
 Public Repository
 

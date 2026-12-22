@@ -1,5 +1,6 @@
 #!/usr/bin/env perl
 
+use boolean;
 use feature 'say';
 use strict;
 use warnings;
@@ -29,6 +30,7 @@ sub process
 	my($line);
 	my($module);
 	my($new);
+	my(%seen);
 	my($target);
 
 	my($uri) = 'https://metacpan.org/pod/';
@@ -52,6 +54,10 @@ sub process
 		pop @fields if ($fields[$#fields] =~ /^v?[0-9]/);
 
 		$module	= join('::', @fields);
+
+		next if ($seen{$module});
+
+		$seen{$module} = true;
 
 		print $fh "o $module:\n";
 		print $fh "- $description\n";
